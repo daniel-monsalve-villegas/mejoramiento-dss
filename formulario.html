@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style/base.css">
+  <link rel="stylesheet" href="./style/formulario.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./scripts/datosproductos.js" defer></script>
+  <script src="./scripts/formulario.js" defer></script>
+  <title>atelier / producto</title>
+</head>
+
+<body>
+  <div class="pagina">
+    <header class="barra-nav">
+      <a href="./productos.html" class="volver">
+        <svg width="1rem" height="1rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Volver a productos</a>
+      <code class="ruta" id="ruta">/productos/nuevo</code>
+    </header>
+
+    <main class="contenido">
+      <section class="encabezado">
+        <h1 id="titulo">Nuevo producto</h1>
+        <p id="subtitulo">Completa los datos de la tabla productos. Al guardar o cancelar, regresas a la lista</p>
+      </section>
+
+      <form id="form-producto" novalidate>
+
+        <div class="banner-error" id="banner-error" role="alert"></div>
+
+        <div class="campo" data-error="El nombre es obligatorio.">
+          <label for="nombre">Nombre<span class="req">*</span></label>
+          <input type="text" placeholder="Ej. Mouse inalámbrico" name="nombre" id="nombre" required>
+          <small class="ayuda">Obligatorio - texto corto visible en el catálogo</small>
+        </div>
+
+        <div class="campo" data-error="Selecciona una categoría.">
+          <label for="categoria">Categoria<span class="req">*</span></label>
+          <select name="categoria" id="categoria" required>
+            <option value="">Selecciona una categoría</option>
+          </select>
+          <small class="ayuda">Relación con la tabla categorías (categoria_id)</small>
+        </div>
+
+        <div class="campo" id="campo-categoria-nueva" data-error="Escribe el nombre de la nueva categoría." hidden>
+          <label for="categoria-nueva">Nombre de la nueva categoría<span class="req">*</span></label>
+          <input type="text" name="categoria-nueva" id="categoria-nueva" placeholder="Ej. Iluminacion">
+          <small class="ayuda">Se creará en la tabla categorías al guardar el producto</small>
+        </div>
+
+        <div class="fila-doble">
+          <div class="campo" data-error="Ingresa un precio válido.">
+            <label for="precio">Precio<span class="req">*</span></label>
+            <input type="number" name="precio" id="precio" step="0.01" min="0" placeholder="35000.00" required />
+            <small class="ayuda">Decimal con 2 dígitos - numeric(12,2)</small>
+          </div>
+
+          <div class="campo" data-error="Ingresa un entero ≥ 0.">
+            <label for="stock">Stock inicial<span class="req">*</span></label>
+            <input type="number" name="stock" id="stock" step="1" min="0" value="0" required />
+            <small class="ayuda">Entero ≥ 0 - por defecto 0</small>
+          </div>
+
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea name="descripcion" id="descripcion"
+            placeholder="Ej. Inalámbrico, USB, 100 hojas (opcional)..."></textarea>
+          <small class="ayuda">Opcional - puede quedar vacío (NULL)</small>
+        </div>
+
+        <div class="campo" data-error="La URL debe empezar por http:// o https://">
+          <label for="imagen_url">URL de imagen</label>
+          <input type="url" name="imagen_url" id="imagen_url" placeholder="https://ejemplo.com/foto-mouse.jpg" />
+          <small class="ayuda">Opcional - enlace público a la foto del producto (columna imagen_url)</small>
+        </div>
+
+        <div class="acciones">
+          <button type="button" class="btn-eliminar" id="btn-eliminar" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+            Eliminar producto
+          </button>
+
+          <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
+          <button type="submit" class="btn-guardar" id="btn-guardar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            Guardar producto
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+
+  <div class="modal-fondo" id="modal-confirmar" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmar-titulo">
+      <div class="modal-icono eliminado"><span>x</span></div>
+      <h2 id="confirmar-titulo">Eliminar producto</h2>
+      <p id="confirmar-mensaje"></p>
+      <div class="modal-botones">
+        <button type="button" class="btn-neutral" id="btn-confirmar-no">Conservar</button>
+        <button type="button" class="btn-peligro" id="btn-confirmar-si">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-fondo" id="modal-resultado" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="modal-icono" id="modal-icono"></div>
+      <h2 id="modal-titulo">Operación completada</h2>
+      <p id="modal-mensaje"></p>
+      <button type="button" class="btn-principal" id="modal-aceptar">Ir a la tabla</button>
+    </div>
+  </div>
+</body>
+
+</html>

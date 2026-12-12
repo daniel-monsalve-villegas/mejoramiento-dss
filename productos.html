@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style/base.css">
+  <link rel="stylesheet" href="./style/productos.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./scripts/datosproductos.js" defer></script>
+  <script src="./scripts/productos.js" defer></script>
+  <title>atelier / productos</title>
+</head>
+
+<body>
+  <div class="pagina">
+    <header class="topbar">
+      <a href="#" class="logo">
+        <strong>atelier.</strong>
+        <i></i>
+        <span>/ productos</span>
+      </a>
+      <nav class="menu">
+        <a href="./index.html">Inicio</a>
+        <a href="#" class="activo">Productos</a>
+      </nav>
+    </header>
+
+    <main class="contenido">
+      <section class="encabezado">
+        <div>
+          <h1>Productos</h1>
+          <p>Consulta el inventario actual o crea un nuevo registro. Al pulsar en "+ Nuevo producto" o "Editar" se abre
+            el
+            formulario.</p>
+        </div>
+        <a href="./formulario.html" class="btn-principal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Nuevo producto
+        </a>
+      </section>
+
+      <section class="controles">
+
+        <div class="campo buscador">
+          <label for="buscar">Buscar en el catálogo</label>
+          <div class="entrada-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.5" y2="16.5" />
+            </svg>
+            <input type="text" id="buscar" placeholder="Buscar por nombre o descripción...">
+          </div>
+        </div>
+
+        <div class="campo filtro">
+          <label for="categoria">Filtrar por categoría</label>
+          <select id="categoria">
+            <option value="todas">Todas las categorías</option>
+          </select>
+        </div>
+
+      </section>
+
+      <section class="tabla-contenedor">
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th class="der">Precio</th>
+              <th class="centro">Stock</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-productos">
+            <tr class="fila-estado">
+              <td colspan="6">Cargando productos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <span>
+        Mostrando <strong id="contador">...</strong> productos.
+        Ruta actual: <code>/productos</code>
+      </span>
+      <span>Clic en "+ Nuevo producto" <code>/productos/nuevo</code></span>
+    </footer>
+  </div>
+</body>
+
+</html>
