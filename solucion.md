@@ -3,6 +3,16 @@
 Caso:
 Una tienda necesita una página web para administrar sus productos, precios y existencias. Desarrolle un sistema de inventario con HTML, CSS, JavaScript y Supabase.
 
+## Contenido
+1. [Preparar la base de datos](#1-preparar-la-base-de-datos-cree-un-proyecto-de-prueba-en-supabase-y-ejecute-el-script-del-anexo-en-sql-editor-compruebe-que-las-tablas-y-los-datos-aparecen-en-table-editor)
+2. [Comprender el problema](#2-comprender-el-problema-explique-en-pocas-líneas-qué-necesita-la-tienda-y-cómo-su-página-le-ayudará-dibuje-las-dos-tablas-y-su-relación)
+3. [Diseñar la página](#3-diseñar-la-página-haga-un-boceto-de-la-lista-de-productos-y-del-formulario-indique-cómo-se-pasa-de-la-lista-al-formulario-y-se-regresa)
+4. [Crear la página](#4-crear-la-página-prepare-los-archivos-html-css-y-javascript-incluya-una-tabla-para-mostrar-los-productos-y-un-formulario-para-registrarlos)
+5. [Conectar con Supabase](#5-conectar-con-supabase-utilice-la-url-del-proyecto-y-la-clave-pública-publishable-o-anon-muestre-los-productos-guardados-en-la-base-de-datos)
+6. [Agregar productos](#6-agregar-productos-permita-guardar-un-producto-con-nombre-descripción-precio-stock-y-categoría-compruebe-que-aparece-en-la-lista)
+7. [Editar y eliminar productos](#7-editar-y-eliminar-productos-permita-cambiar-los-datos-de-un-producto-y-eliminarlo-previa-confirmación)
+8. [Entregar y sustentar](#8-entregar-y-sustentar-entregue-los-archivos-de-la-aplicación-el-dibujo-de-las-tablas-y-el-boceto-demuestre-cómo-lista-registra-edita-y-elimina-productos-explique-la-conexión)
+
 ### 1. *Preparar la base de datos*. Cree un proyecto de prueba en Supabase y ejecute el script del anexo en SQL Editor. Compruebe que las tablas y los datos aparecen en Table Editor.
 
 ![script SQL](./asset/20261203_20h06m49s_grim.png)
